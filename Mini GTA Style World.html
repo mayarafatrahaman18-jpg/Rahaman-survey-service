@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/PEACE/New%20folder%20(2)/index.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+    <title>Mini GTA Style World</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+<script src="./Mini GTA Style World_files/three.min.js.download"></script>
+
+<script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+
+    const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+    );
+
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Ground
+    const groundGeometry = new THREE.PlaneGeometry(200, 200);
+    const groundMaterial = new THREE.MeshStandardMaterial({ color: 0x228B22 });
+    const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    // Player (Car block)
+    const carGeometry = new THREE.BoxGeometry(2, 1, 4);
+    const carMaterial = new THREE.MeshStandardMaterial({ color: 0xff0000 });
+    const car = new THREE.Mesh(carGeometry, carMaterial);
+    car.position.y = 0.5;
+    scene.add(car);
+
+    // Light
+    const light = new THREE.DirectionalLight(0xffffff, 1);
+    light.position.set(10, 20, 10);
+    scene.add(light);
+
+    // Buildings
+    for (let i = 0; i < 50; i++) {
+        const buildingGeometry = new THREE.BoxGeometry(
+            Math.random() * 5 + 2,
+            Math.random() * 20 + 5,
+            Math.random() * 5 + 2
+        );
+        const buildingMaterial = new THREE.MeshStandardMaterial({ color: 0x888888 });
+        const building = new THREE.Mesh(buildingGeometry, buildingMaterial);
+
+        building.position.x = (Math.random() - 0.5) * 150;
+        building.position.z = (Math.random() - 0.5) * 150;
+        building.position.y = building.geometry.parameters.height / 2;
+
+        scene.add(building);
+    }
+
+    camera.position.set(0, 5, 10);
+
+    // Controls
+    document.addEventListener("keydown", (e) => {
+        const speed = 0.5;
+
+        if (e.key === "ArrowUp") car.position.z -= speed;
+        if (e.key === "ArrowDown") car.position.z += speed;
+        if (e.key === "ArrowLeft") car.position.x -= speed;
+        if (e.key === "ArrowRight") car.position.x += speed;
+    });
+
+    function animate() {
+        requestAnimationFrame(animate);
+
+        camera.position.x = car.position.x;
+        camera.position.z = car.position.z + 10;
+        camera.lookAt(car.position);
+
+        renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+</script><canvas width="1745" height="828" style="display: block; width: 1745px; height: 828px;"></canvas>
+
+
+
+</body></html>
